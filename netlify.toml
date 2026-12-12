@@ -1,0 +1,5 @@
+# Réglages pour Netlify : site statique, rien à compiler,
+# les fichiers à publier sont à la racine du dépôt.
+[build]
+  publish = "."
+  command = ""
