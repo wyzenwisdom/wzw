@@ -88,7 +88,7 @@ function produit(p, o) {
   const boxes = p.formats.length && p.formats.every((f) => composition(f.detail).length > 1);
   const indispo = p.disponible === false;
   const s = p.saveurs.map(o.saveur).filter(Boolean);
-  return `<article class="produit${p.photo ? "" : " sans-photo"}${boxes ? " large" : ""}${indispo ? " indisponible" : ""}" id="${esc(p.id)}">
+  return `<article class="produit${p.photo ? "" : " sans-photo"}${boxes ? " large" : ""}${indispo ? " indisponible" : ""}" id="produit-${esc(p.id)}">
     ${p.photo ? `<div class="produit-photo">${o.img(p.photo, { sizes: "(min-width:900px) 440px, 92vw" })}</div>` : ""}
     <div class="produit-texte">
       <h3>${t(p.nom)}</h3>
@@ -137,7 +137,7 @@ const corps = {
 <section class="bande">
   <div class="cadre">
     <div class="tete"><h2>À découvrir en premier</h2><a class="suite" href="${o.url("menu")}">Tout le menu et les prix ${ico.fleche}</a></div>
-    <ul class="vitrine v${vedettes.length}">${vedettes.map((p, i) => `<li><a href="${o.url("menu", p.id)}">${o.img(p.photo, { sizes: i > 1 ? "(min-width:900px) 300px, 46vw" : "(min-width:900px) 590px, 92vw" })}<span><b>${t(p.nom)}</b><small>${t(prixDepart(p))}</small></span></a></li>`).join("")}</ul>
+    <ul class="vitrine v${vedettes.length}">${vedettes.map((p, i) => `<li><a href="${o.url("menu", `produit-${p.id}`)}">${o.img(p.photo, { sizes: i > 1 ? "(min-width:900px) 300px, 46vw" : "(min-width:900px) 590px, 92vw" })}<span><b>${t(p.nom)}</b><small>${t(prixDepart(p))}</small></span></a></li>`).join("")}</ul>
   </div>
 </section>
 
@@ -145,7 +145,7 @@ ${saveurs.length ? `<section class="bande rouge">
   <div class="cadre">
     <div class="tete"><h2>${saveurs.length === 8 ? "Huit" : saveurs.length} saveurs pour vos ${t(phare.nom.toLowerCase().replace(/^tiramisu classique$/, "tiramisus"))}</h2></div>
     <ul class="saveurs">${saveurs.map((s) => `<li>${o.disque(s)}<span>${t(s.nom)}</span></li>`).join("")}</ul>
-    <a class="bouton clair" href="${o.url("menu", phare.id)}">Choisir ma saveur</a>
+    <a class="bouton clair" href="${o.url("menu", `produit-${phare.id}`)}">Choisir ma saveur</a>
   </div>
 </section>` : ""}
 
@@ -175,8 +175,8 @@ ${saveurs.length ? `<section class="bande rouge">
     const cats = c.categories.map((k) => ({ ...k, produits: c.produits.filter((p) => p.categorie === k.id) })).filter((k) => k.produits.length);
     return `
 <header class="entete-page bordeaux peigne"><div class="cadre"><h1>Notre menu</h1><p>Touchez un prix pour l’ajouter à votre commande.</p></div></header>
-<nav class="rubriques" aria-label="Rubriques du menu"><div class="cadre">${cats.map((k) => `<a href="${o.url("menu", k.id)}">${t(k.nom)}</a>`).join("")}</div></nav>
-${cats.map((k) => `<section class="rubrique${k.id === "boxes" ? " bordeaux" : ""}" id="${esc(k.id)}">
+<nav class="rubriques" aria-label="Rubriques du menu"><div class="cadre">${cats.map((k) => `<a href="${o.url("menu", `rubrique-${k.id}`)}">${t(k.nom)}</a>`).join("")}</div></nav>
+${cats.map((k) => `<section class="rubrique${k.id === "boxes" ? " bordeaux" : ""}" id="rubrique-${esc(k.id)}">
   <div class="cadre"><div class="rubrique-tete"><h2>${t(k.nom)}</h2><p>${t(k.texte)}</p></div>
   <div class="produits ${disposition(k.produits)}">${k.produits.map((p) => produit(p, o)).join("")}</div></div>
 </section>`).join("")}

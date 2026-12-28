@@ -40,10 +40,23 @@ test("le contenu livré est valide et ses photos existent", () => {
 
 test("la mention d’alcool est affichée, TikTok reste masqué tant qu’il n’est pas confirmé", () => {
   const menu = rendrePage("menu", c, { base: "/", liens: "propres" });
-  assert.match(menu.slice(menu.indexOf('id="tiramisu-liqueur"')), /^[^]*?Contient de l’alcool/);
+  assert.match(menu.slice(menu.indexOf('id="produit-tiramisu-liqueur"')), /^[^]*?Contient de l’alcool/);
   for (const n of Object.keys(PAGES)) assert.doesNotMatch(rendrePage(n, c), /tiktok\.com/i);
   const avec = structuredClone(c); avec.reglages.tiktok = "exemple";
   assert.match(rendrePage("accueil", avec), /tiktok\.com\/@exemple/);
+});
+
+test("chaque identifiant est unique et chaque lien interne mène quelque part", () => {
+  const ids = (h) => [...h.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+  const pages = { "/": "accueil", "/menu": "menu", "/realisations": "realisations", "/commande": "commande", "/demandes": "demandes" };
+  const html = Object.fromEntries(Object.entries(pages).map(([u, n]) => [u, rendrePage(n, c, { base: "/", liens: "propres" })]));
+  const verifier = (nom, h, cibles) => {
+    const l = ids(h);
+    assert.deepEqual(l.filter((x, i) => l.indexOf(x) !== i), [], nom);
+    for (const [, page, ancre] of h.matchAll(/href="([^"#:]*)#([^"]+)"/g)) assert.ok(cibles(page, l).includes(ancre), `${nom} : ${page}#${ancre}`);
+  };
+  for (const [u, h] of Object.entries(html)) verifier(u, h, (page, l) => (page ? ids(html[page]) : l));
+  verifier("aperçu", rendrePage("accueil", c, { liens: "apercu" }), (_, l) => l);
 });
 
 test("un texte saisi dans la gestion ne peut pas injecter de code", () => {
