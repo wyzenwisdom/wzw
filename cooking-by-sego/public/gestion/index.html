@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Gestion | Cooking by Sego</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#4a0a17">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/gestion/gestion.css">
+</head>
+<body>
+<header class="haut"><strong>Gestion du site</strong><span class="droite" hidden><a href="/menu" target="_blank" rel="noopener">Voir le site</a><button type="button" id="sortir">Se déconnecter</button></span></header>
+<main>
+  <form id="connexion" hidden>
+    <h1>Bonjour Sego</h1>
+    <label for="mdp">Mot de passe</label>
+    <input type="password" id="mdp" autocomplete="current-password" required>
+    <p class="erreur" role="alert"></p>
+    <button class="plein">Se connecter</button>
+  </form>
+  <div id="atelier" hidden>
+    <nav class="onglets" role="tablist" aria-label="Parties du site">
+      <button role="tab" data-onglet="produits">Produits et prix</button>
+      <button role="tab" data-onglet="galerie">Photos</button>
+      <button role="tab" data-onglet="saveurs">Saveurs</button>
+      <button role="tab" data-onglet="reglages">Réglages</button>
+      <button role="tab" data-onglet="historique">Historique</button>
+    </nav>
+    <section id="panneau" role="tabpanel" tabindex="-1"></section>
+  </div>
+  <p id="chargement">Chargement…</p>
+  <noscript><p>Cette page a besoin de JavaScript.</p></noscript>
+</main>
+<div class="publier" hidden><p role="status" aria-live="polite"></p><ul class="erreur"></ul><div><button type="button" id="annuler">Tout annuler</button><button type="button" id="publier" class="plein">Publier les changements</button></div></div>
+<script type="module" src="/gestion/gestion.js"></script>
+</body>
+</html>

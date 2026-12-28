@@ -1,0 +1,1012 @@
+{
+  "accueil": {
+    "titre": "Juste une cuillère, disiez-vous.",
+    "texte": "Tiramisus, verrines, rolls et petites pièces salées, préparés sur commande à Kinshasa. Et on commande aussi à Lubumbashi.",
+    "phrases": {
+      "saveurs": "Il faut bien goûter les autres.",
+      "verrines": "Une verrine chacun. En théorie.",
+      "rolls": "Le dernier roll se joue à pile ou face.",
+      "sale": "Puis quelqu’un demande s’il y a du salé.",
+      "fruits": "On finit léger, promis.",
+      "villes": "Chez nous à Kinshasa. Et jusqu’à Lubumbashi.",
+      "whatsapp": "Tout part sur WhatsApp, déjà écrit.",
+      "fin": "Alors, laquelle en premier ?"
+    }
+  },
+  "reglages": {
+    "whatsapp": "243823634232",
+    "telephone": "082 363 4232",
+    "instagram": "cooking_by_sego",
+    "tiktok": "",
+    "villes": [
+      "Kinshasa",
+      "Lubumbashi"
+    ],
+    "delaiHeures": 24,
+    "livraisonMin": 10000,
+    "livraisonMax": 15000,
+    "acompteSeuil": 60,
+    "annulationPourcent": 50
+  },
+  "saveurs": [
+    {
+      "id": "speculoos",
+      "nom": "Spéculoos",
+      "photo": "photos/disque-speculoos.webp",
+      "couleur": "#b9732f"
+    },
+    {
+      "id": "oreo",
+      "nom": "Oreo",
+      "photo": "photos/disque-oreo.webp",
+      "couleur": "#2b2322"
+    },
+    {
+      "id": "kinder-bueno",
+      "nom": "Kinder Bueno",
+      "photo": "photos/disque-kinder.webp",
+      "couleur": "#6b3a26"
+    },
+    {
+      "id": "kinder",
+      "nom": "Kinder",
+      "photo": "photos/disque-kinder.webp",
+      "couleur": "#6b3a26"
+    },
+    {
+      "id": "nutella",
+      "nom": "Nutella",
+      "photo": "photos/disque-nutella.webp",
+      "couleur": "#4b2417"
+    },
+    {
+      "id": "cafe",
+      "nom": "Café",
+      "photo": "",
+      "couleur": "#7a5236"
+    },
+    {
+      "id": "pistache",
+      "nom": "Pistache",
+      "photo": "",
+      "couleur": "#a3b35f"
+    },
+    {
+      "id": "fraise",
+      "nom": "Fraise",
+      "photo": "",
+      "couleur": "#c93a45"
+    },
+    {
+      "id": "mangue-passion",
+      "nom": "Mangue-passion",
+      "photo": "photos/disque-passion.webp",
+      "couleur": "#f0ac1f"
+    },
+    {
+      "id": "tiramisu",
+      "nom": "Tiramisu",
+      "photo": "",
+      "couleur": "#c9a27a"
+    }
+  ],
+  "categories": [
+    {
+      "id": "tiramisus",
+      "nom": "Tiramisus",
+      "texte": "En format moyen ou grand, à une ou plusieurs saveurs."
+    },
+    {
+      "id": "verrines",
+      "nom": "Verrines",
+      "texte": "Des portions individuelles, faciles à servir et à offrir."
+    },
+    {
+      "id": "rolls-crepes-beignets",
+      "nom": "Rolls, crêpes et beignets",
+      "texte": "Pour les brunchs, les goûters et les petites occasions."
+    },
+    {
+      "id": "pieces-salees",
+      "nom": "Petites pièces salées",
+      "texte": "À la quantité, pour l’apéro et les réunions."
+    },
+    {
+      "id": "boxes",
+      "nom": "Boxes gourmandes",
+      "texte": "Des compositions fixes de petites pièces salées, sauces incluses."
+    },
+    {
+      "id": "plateaux",
+      "nom": "Apéro et fruits",
+      "texte": "Des plateaux prêts à poser sur la table."
+    }
+  ],
+  "produits": [
+    {
+      "id": "tiramisu-classique",
+      "categorie": "tiramisus",
+      "nom": "Tiramisu classique",
+      "description": "Une saveur au choix, en format moyen ou grand. Le grand format peut aussi réunir deux ou trois saveurs.",
+      "photo": {
+        "grande": "photos/tiramisu-classique.webp",
+        "petite": "photos/tiramisu-classique-400.webp",
+        "l": 700,
+        "h": 750,
+        "alt": "Tiramisus grand et moyen format aux nappages spéculoos, Oreo et Kinder Bueno"
+      },
+      "alcool": false,
+      "disponible": true,
+      "saveursTitre": "Saveurs disponibles",
+      "saveurs": [
+        "speculoos",
+        "oreo",
+        "kinder-bueno",
+        "nutella",
+        "cafe",
+        "pistache",
+        "fraise",
+        "mangue-passion"
+      ],
+      "note": "",
+      "formats": [
+        {
+          "id": "moyen-classique",
+          "groupe": "Format moyen",
+          "nom": "Saveur classique",
+          "prix": 20000,
+          "devise": "FC",
+          "saveursMin": 1,
+          "saveursMax": 1,
+          "parmi": [
+            "speculoos",
+            "oreo",
+            "nutella",
+            "cafe",
+            "pistache",
+            "fraise",
+            "mangue-passion"
+          ]
+        },
+        {
+          "id": "moyen-kinder",
+          "groupe": "Format moyen",
+          "nom": "Kinder Bueno",
+          "prix": 22000,
+          "devise": "FC"
+        },
+        {
+          "id": "grand-classique",
+          "groupe": "Grand format",
+          "nom": "Saveur classique",
+          "prix": 35000,
+          "devise": "FC",
+          "saveursMin": 1,
+          "saveursMax": 1,
+          "parmi": [
+            "speculoos",
+            "oreo",
+            "nutella",
+            "cafe",
+            "pistache",
+            "fraise",
+            "mangue-passion"
+          ]
+        },
+        {
+          "id": "grand-kinder",
+          "groupe": "Grand format",
+          "nom": "Kinder Bueno",
+          "prix": 37000,
+          "devise": "FC"
+        },
+        {
+          "id": "grand-2-saveurs",
+          "groupe": "Grand format",
+          "nom": "Composition de 2 saveurs",
+          "prix": 40000,
+          "devise": "FC",
+          "saveursMin": 2,
+          "saveursMax": 2
+        },
+        {
+          "id": "grand-3-saveurs",
+          "groupe": "Grand format",
+          "nom": "Composition de 3 saveurs",
+          "prix": 42000,
+          "devise": "FC",
+          "saveursMin": 3,
+          "saveursMax": 3
+        }
+      ]
+    },
+    {
+      "id": "tiramisu-liqueur",
+      "categorie": "tiramisus",
+      "nom": "Tiramisu Liqueur Edition",
+      "description": "Une édition particulière de nos tiramisus, préparée avec une touche de liqueur.",
+      "photo": {
+        "grande": "photos/tiramisu-liqueur.webp",
+        "petite": "photos/tiramisu-liqueur-400.webp",
+        "l": 625,
+        "h": 680,
+        "alt": "Préparations de la Liqueur Edition posées à côté d’une bouteille de liqueur"
+      },
+      "alcool": true,
+      "disponible": true,
+      "saveursTitre": "",
+      "saveurs": [
+        "speculoos",
+        "kinder",
+        "nutella",
+        "oreo",
+        "cafe"
+      ],
+      "note": "",
+      "formats": [
+        {
+          "id": "speculoos",
+          "groupe": "",
+          "nom": "Spéculoos",
+          "prix": 25000,
+          "devise": "FC"
+        },
+        {
+          "id": "kinder",
+          "groupe": "",
+          "nom": "Kinder",
+          "prix": 26000,
+          "devise": "FC"
+        },
+        {
+          "id": "nutella",
+          "groupe": "",
+          "nom": "Nutella",
+          "prix": 25000,
+          "devise": "FC"
+        },
+        {
+          "id": "oreo",
+          "groupe": "",
+          "nom": "Oreo",
+          "prix": 25000,
+          "devise": "FC"
+        },
+        {
+          "id": "cafe",
+          "groupe": "",
+          "nom": "Café",
+          "prix": 25000,
+          "devise": "FC"
+        },
+        {
+          "id": "grand",
+          "groupe": "",
+          "nom": "Grand format",
+          "prix": 40000,
+          "devise": "FC",
+          "saveursMin": 1,
+          "saveursMax": 1
+        }
+      ]
+    },
+    {
+      "id": "verrines",
+      "categorie": "verrines",
+      "nom": "Verrines",
+      "description": "Mélangez les saveurs qui vous plaisent. Le tarif vous est communiqué selon la quantité et la composition souhaitées.",
+      "photo": {
+        "grande": "photos/verrines-coffrets.webp",
+        "petite": "photos/verrines-coffrets-400.webp",
+        "l": 720,
+        "h": 1040,
+        "alt": "Verrines mangue-passion, spéculoos, Nutella et Oreo rangées dans leurs coffrets"
+      },
+      "alcool": false,
+      "disponible": true,
+      "saveursTitre": "Saveurs disponibles",
+      "saveurs": [
+        "oreo",
+        "kinder",
+        "speculoos",
+        "mangue-passion",
+        "nutella",
+        "pistache",
+        "cafe",
+        "fraise"
+      ],
+      "note": "",
+      "quantiteMin": 20,
+      "pas": 5,
+      "unite": "pièces",
+      "formats": [
+        {
+          "id": "sur-mesure",
+          "groupe": "",
+          "nom": "À partir de 20 pièces",
+          "prix": null,
+          "devise": "$",
+          "saveursMin": 1,
+          "saveursMax": 8
+        }
+      ]
+    },
+    {
+      "id": "cinnamon-rolls",
+      "categorie": "rolls-crepes-beignets",
+      "nom": "Cinnamon rolls",
+      "description": "Par 2, 4 ou 6, avec les nappages et toppings de votre choix.",
+      "photo": {
+        "grande": "photos/cinnamon-rolls.webp",
+        "petite": "photos/cinnamon-rolls-400.webp",
+        "l": 630,
+        "h": 585,
+        "alt": "Trois cinnamon rolls nappés de crème, de chocolat et d’éclats d’Oreo dans leur boîte"
+      },
+      "alcool": false,
+      "disponible": true,
+      "saveursTitre": "Toppings et nappages",
+      "saveurs": [
+        "pistache",
+        "speculoos",
+        "oreo",
+        "nutella",
+        "mangue-passion",
+        "tiramisu"
+      ],
+      "note": "",
+      "formats": [
+        {
+          "id": "2",
+          "groupe": "",
+          "nom": "2 pièces",
+          "prix": 22000,
+          "devise": "FC",
+          "saveursMin": 1,
+          "saveursMax": 2
+        },
+        {
+          "id": "4",
+          "groupe": "",
+          "nom": "4 pièces",
+          "prix": 40000,
+          "devise": "FC",
+          "saveursMin": 1,
+          "saveursMax": 4
+        },
+        {
+          "id": "6",
+          "groupe": "",
+          "nom": "6 pièces",
+          "prix": 57000,
+          "devise": "FC",
+          "saveursMin": 1,
+          "saveursMax": 6
+        }
+      ]
+    },
+    {
+      "id": "crepes",
+      "categorie": "rolls-crepes-beignets",
+      "nom": "Crêpes",
+      "description": "Nature ou garnies, à partir de 10 pièces.",
+      "photo": null,
+      "alcool": false,
+      "disponible": true,
+      "saveursTitre": "Garnitures disponibles",
+      "saveurs": [
+        "oreo",
+        "speculoos",
+        "pistache",
+        "nutella"
+      ],
+      "note": "Le nombre de garnitures proposées dépend de la quantité commandée. Les garnitures premium peuvent faire l’objet d’un supplément.",
+      "formats": [
+        {
+          "id": "nature-10",
+          "groupe": "Nature",
+          "nom": "10 pièces",
+          "prix": 15000,
+          "devise": "FC"
+        },
+        {
+          "id": "nature-15",
+          "groupe": "Nature",
+          "nom": "15 pièces",
+          "prix": 26000,
+          "devise": "FC"
+        },
+        {
+          "id": "nature-20",
+          "groupe": "Nature",
+          "nom": "20 pièces",
+          "prix": 32000,
+          "devise": "FC"
+        },
+        {
+          "id": "nature-30",
+          "groupe": "Nature",
+          "nom": "30 pièces",
+          "prix": 45000,
+          "devise": "FC"
+        },
+        {
+          "id": "garnie-10",
+          "groupe": "Avec garniture",
+          "nom": "10 pièces",
+          "prix": 20000,
+          "devise": "FC",
+          "saveursMin": 1,
+          "saveursMax": 4
+        },
+        {
+          "id": "garnie-15",
+          "groupe": "Avec garniture",
+          "nom": "15 pièces",
+          "prix": 33000,
+          "devise": "FC",
+          "saveursMin": 1,
+          "saveursMax": 4
+        },
+        {
+          "id": "garnie-20",
+          "groupe": "Avec garniture",
+          "nom": "20 pièces",
+          "prix": 40000,
+          "devise": "FC",
+          "saveursMin": 1,
+          "saveursMax": 4
+        },
+        {
+          "id": "garnie-30",
+          "groupe": "Avec garniture",
+          "nom": "30 pièces",
+          "prix": 55000,
+          "devise": "FC",
+          "saveursMin": 1,
+          "saveursMax": 4
+        }
+      ]
+    },
+    {
+      "id": "beignets",
+      "categorie": "rolls-crepes-beignets",
+      "nom": "Beignets nature",
+      "description": "Pour les petites occasions, les brunchs et les commandes en quantité.",
+      "photo": null,
+      "alcool": false,
+      "disponible": true,
+      "saveursTitre": "",
+      "saveurs": [],
+      "note": "Minimum de commande : 80 pièces. Pour une quantité supérieure à 200, contactez-nous pour obtenir un tarif.",
+      "formats": [
+        {
+          "id": "80",
+          "groupe": "",
+          "nom": "80 pièces",
+          "prix": 10,
+          "devise": "$"
+        },
+        {
+          "id": "200",
+          "groupe": "",
+          "nom": "200 pièces",
+          "prix": 20,
+          "devise": "$"
+        }
+      ]
+    },
+    {
+      "id": "samoussas",
+      "categorie": "pieces-salees",
+      "nom": "Samoussas",
+      "description": "Dorés et servis en plateau, de 15 à 50 pièces.",
+      "photo": {
+        "grande": "photos/samoussas.webp",
+        "petite": "",
+        "l": 308,
+        "h": 445,
+        "alt": "Plateau de samoussas dorés"
+      },
+      "alcool": false,
+      "disponible": true,
+      "saveursTitre": "",
+      "saveurs": [],
+      "note": "",
+      "formats": [
+        {
+          "id": "15",
+          "groupe": "",
+          "nom": "15 pièces",
+          "prix": 30000,
+          "devise": "FC"
+        },
+        {
+          "id": "20",
+          "groupe": "",
+          "nom": "20 pièces",
+          "prix": 45000,
+          "devise": "FC"
+        },
+        {
+          "id": "30",
+          "groupe": "",
+          "nom": "30 pièces",
+          "prix": 65000,
+          "devise": "FC"
+        },
+        {
+          "id": "50",
+          "groupe": "",
+          "nom": "50 pièces",
+          "prix": 105000,
+          "devise": "FC"
+        }
+      ]
+    },
+    {
+      "id": "mini-burgers",
+      "categorie": "pieces-salees",
+      "nom": "Mini burgers",
+      "description": "Petits pains au sésame garnis, de 10 à 100 pièces.",
+      "photo": {
+        "grande": "photos/mini-burgers.webp",
+        "petite": "photos/mini-burgers-400.webp",
+        "l": 972,
+        "h": 428,
+        "alt": "Des dizaines de mini burgers au sésame alignés sur un plan de travail"
+      },
+      "alcool": false,
+      "disponible": true,
+      "saveursTitre": "",
+      "saveurs": [],
+      "note": "",
+      "formats": [
+        {
+          "id": "10",
+          "groupe": "",
+          "nom": "10 pièces",
+          "prix": 25,
+          "devise": "$"
+        },
+        {
+          "id": "20",
+          "groupe": "",
+          "nom": "20 pièces",
+          "prix": 47,
+          "devise": "$"
+        },
+        {
+          "id": "30",
+          "groupe": "",
+          "nom": "30 pièces",
+          "prix": 68,
+          "devise": "$"
+        },
+        {
+          "id": "50",
+          "groupe": "",
+          "nom": "50 pièces",
+          "prix": 100,
+          "devise": "$"
+        },
+        {
+          "id": "100",
+          "groupe": "",
+          "nom": "100 pièces",
+          "prix": 180,
+          "devise": "$"
+        }
+      ]
+    },
+    {
+      "id": "mini-tacos",
+      "categorie": "pieces-salees",
+      "nom": "Mini tacos",
+      "description": "Un format à manger avec les doigts, de 10 à 50 pièces.",
+      "photo": null,
+      "alcool": false,
+      "disponible": true,
+      "saveursTitre": "",
+      "saveurs": [],
+      "note": "",
+      "formats": [
+        {
+          "id": "10",
+          "groupe": "",
+          "nom": "10 pièces",
+          "prix": 25,
+          "devise": "$"
+        },
+        {
+          "id": "20",
+          "groupe": "",
+          "nom": "20 pièces",
+          "prix": 45,
+          "devise": "$"
+        },
+        {
+          "id": "30",
+          "groupe": "",
+          "nom": "30 pièces",
+          "prix": 65,
+          "devise": "$"
+        },
+        {
+          "id": "50",
+          "groupe": "",
+          "nom": "50 pièces",
+          "prix": 100,
+          "devise": "$"
+        }
+      ]
+    },
+    {
+      "id": "mini-pizzas",
+      "categorie": "pieces-salees",
+      "nom": "Mini pizzas",
+      "description": "Une bouchée ou deux, de 20 à 100 pièces.",
+      "photo": {
+        "grande": "photos/mini-pizzas.webp",
+        "petite": "",
+        "l": 335,
+        "h": 357,
+        "alt": "Plaque de mini pizzas garnies et gratinées"
+      },
+      "alcool": false,
+      "disponible": true,
+      "saveursTitre": "",
+      "saveurs": [],
+      "note": "",
+      "formats": [
+        {
+          "id": "20",
+          "groupe": "",
+          "nom": "20 pièces",
+          "prix": 30,
+          "devise": "$"
+        },
+        {
+          "id": "30",
+          "groupe": "",
+          "nom": "30 pièces",
+          "prix": 45,
+          "devise": "$"
+        },
+        {
+          "id": "40",
+          "groupe": "",
+          "nom": "40 pièces",
+          "prix": 60,
+          "devise": "$"
+        },
+        {
+          "id": "50",
+          "groupe": "",
+          "nom": "50 pièces",
+          "prix": 75,
+          "devise": "$"
+        },
+        {
+          "id": "60",
+          "groupe": "",
+          "nom": "60 pièces",
+          "prix": 90,
+          "devise": "$"
+        },
+        {
+          "id": "80",
+          "groupe": "",
+          "nom": "80 pièces",
+          "prix": 112,
+          "devise": "$"
+        },
+        {
+          "id": "100",
+          "groupe": "",
+          "nom": "100 pièces",
+          "prix": 135,
+          "devise": "$"
+        }
+      ]
+    },
+    {
+      "id": "boxes-gourmandes",
+      "categorie": "boxes",
+      "nom": "Boxes gourmandes",
+      "description": "Samoussas, mini burgers et mini tacos réunis dans une seule box. Les sauces sont incluses.",
+      "photo": null,
+      "alcool": false,
+      "disponible": true,
+      "saveursTitre": "",
+      "saveurs": [],
+      "note": "Les compositions sont fixes et ne sont pas personnalisables.",
+      "formats": [
+        {
+          "id": "decouverte",
+          "groupe": "",
+          "nom": "Découverte, 10 pièces",
+          "detail": "4 samoussas, 3 mini burgers, 3 mini tacos",
+          "prix": 19,
+          "devise": "$"
+        },
+        {
+          "id": "gourmande",
+          "groupe": "",
+          "nom": "Gourmande, 20 pièces",
+          "detail": "8 samoussas, 6 mini burgers, 6 mini tacos",
+          "prix": 38,
+          "devise": "$"
+        },
+        {
+          "id": "prestige",
+          "groupe": "",
+          "nom": "Prestige, 30 pièces",
+          "detail": "12 samoussas, 9 mini burgers, 9 mini tacos",
+          "prix": 56,
+          "devise": "$"
+        },
+        {
+          "id": "signature",
+          "groupe": "",
+          "nom": "Signature, 50 pièces",
+          "detail": "20 samoussas, 15 mini burgers, 15 mini tacos",
+          "prix": 93,
+          "devise": "$"
+        }
+      ]
+    },
+    {
+      "id": "apero",
+      "categorie": "plateaux",
+      "nom": "Apéro",
+      "description": "Un plateau salé à partager, modifiable en fonction du nombre de personnes.",
+      "photo": {
+        "grande": "photos/apero.webp",
+        "petite": "photos/apero-400.webp",
+        "l": 612,
+        "h": 830,
+        "alt": "Plateau apéro avec fromages, charcuterie, crackers, mini croissants, olives et raisins"
+      },
+      "alcool": false,
+      "disponible": true,
+      "saveursTitre": "",
+      "saveurs": [],
+      "note": "",
+      "personnes": true,
+      "formats": [
+        {
+          "id": "apero",
+          "groupe": "",
+          "nom": "Plateau",
+          "prix": 52,
+          "devise": "$",
+          "apartir": true
+        }
+      ]
+    },
+    {
+      "id": "fruits",
+      "categorie": "plateaux",
+      "nom": "Assortiment de fruits",
+      "description": "Des fruits découpés et dressés en plateau, prêts à servir.",
+      "photo": {
+        "grande": "photos/fruits-plateau.webp",
+        "petite": "photos/fruits-plateau-400.webp",
+        "l": 720,
+        "h": 1050,
+        "alt": "Plateau de fruits découpés : mangue, orange, kiwi, pomme, ananas et raisin"
+      },
+      "alcool": false,
+      "disponible": true,
+      "saveursTitre": "",
+      "saveurs": [],
+      "note": "",
+      "formats": [
+        {
+          "id": "moyen",
+          "groupe": "",
+          "nom": "Petit ou moyen plateau",
+          "prix": 30,
+          "devise": "$"
+        },
+        {
+          "id": "grand",
+          "groupe": "",
+          "nom": "Grand plateau",
+          "prix": 43,
+          "devise": "$"
+        }
+      ]
+    }
+  ],
+  "galerie": [
+    {
+      "theme": "desserts",
+      "legende": "Tiramisus Kinder Bueno et mangue",
+      "photo": {
+        "grande": "photos/tiramisu-duo.webp",
+        "petite": "photos/tiramisu-duo-400.webp",
+        "l": 625,
+        "h": 950,
+        "alt": "Deux grands tiramisus ronds, l’un marbré au chocolat avec un Kinder Bueno, l’autre surmonté d’une demi-mangue"
+      }
+    },
+    {
+      "theme": "desserts",
+      "legende": "Verrines en coffrets",
+      "photo": {
+        "grande": "photos/verrines-coffrets.webp",
+        "petite": "photos/verrines-coffrets-400.webp",
+        "l": 720,
+        "h": 1040,
+        "alt": "Verrines mangue-passion, spéculoos, Nutella et Oreo rangées dans leurs coffrets"
+      }
+    },
+    {
+      "theme": "sale",
+      "legende": "Mini burgers",
+      "photo": {
+        "grande": "photos/mini-burgers.webp",
+        "petite": "photos/mini-burgers-400.webp",
+        "l": 972,
+        "h": 428,
+        "alt": "Des dizaines de mini burgers au sésame alignés sur un plan de travail"
+      }
+    },
+    {
+      "theme": "fruits",
+      "legende": "Plateau de fruits, mangue et kiwi",
+      "photo": {
+        "grande": "photos/fruits-plateau.webp",
+        "petite": "photos/fruits-plateau-400.webp",
+        "l": 720,
+        "h": 1050,
+        "alt": "Plateau de fruits découpés : mangue, orange, kiwi, pomme, ananas et raisin"
+      }
+    },
+    {
+      "theme": "desserts",
+      "legende": "Verrines aux saveurs variées",
+      "photo": {
+        "grande": "photos/verrines-atelier.webp",
+        "petite": "photos/verrines-atelier-400.webp",
+        "l": 720,
+        "h": 1000,
+        "alt": "Une trentaine de verrines aux nappages variés posées sur une table en bois"
+      }
+    },
+    {
+      "theme": "desserts",
+      "legende": "Cinnamon rolls Oreo et chocolat",
+      "photo": {
+        "grande": "photos/cinnamon-rolls.webp",
+        "petite": "photos/cinnamon-rolls-400.webp",
+        "l": 630,
+        "h": 585,
+        "alt": "Trois cinnamon rolls nappés de crème, de chocolat et d’éclats d’Oreo dans leur boîte"
+      }
+    },
+    {
+      "theme": "sale",
+      "legende": "Plateau apéro",
+      "photo": {
+        "grande": "photos/apero.webp",
+        "petite": "photos/apero-400.webp",
+        "l": 612,
+        "h": 830,
+        "alt": "Plateau apéro avec fromages, charcuterie, crackers, mini croissants, olives et raisins"
+      }
+    },
+    {
+      "theme": "desserts",
+      "legende": "Tiramisus moyens et grands formats",
+      "photo": {
+        "grande": "photos/tiramisu-classique.webp",
+        "petite": "photos/tiramisu-classique-400.webp",
+        "l": 700,
+        "h": 750,
+        "alt": "Tiramisus grand et moyen format aux nappages spéculoos, Oreo et Kinder Bueno"
+      }
+    },
+    {
+      "theme": "fruits",
+      "legende": "Grand plateau de fruits",
+      "photo": {
+        "grande": "photos/fruits-grand.webp",
+        "petite": "photos/fruits-grand-400.webp",
+        "l": 710,
+        "h": 1060,
+        "alt": "Grand plateau d’ananas, d’oranges, de mangues, de kiwis et de raisins"
+      }
+    },
+    {
+      "theme": "sale",
+      "legende": "Samoussas",
+      "photo": {
+        "grande": "photos/samoussas.webp",
+        "petite": "",
+        "l": 308,
+        "h": 445,
+        "alt": "Plateau de samoussas dorés"
+      }
+    },
+    {
+      "theme": "desserts",
+      "legende": "Tiramisus et verrines",
+      "photo": {
+        "grande": "photos/verrines-plateau.webp",
+        "petite": "photos/verrines-plateau-400.webp",
+        "l": 520,
+        "h": 1110,
+        "alt": "Tiramisus rectangulaires et verrines aux nappages chocolat, spéculoos et Oreo"
+      }
+    },
+    {
+      "theme": "sale",
+      "legende": "Mini pizzas",
+      "photo": {
+        "grande": "photos/mini-pizzas.webp",
+        "petite": "",
+        "l": 335,
+        "h": 357,
+        "alt": "Plaque de mini pizzas garnies et gratinées"
+      }
+    },
+    {
+      "theme": "fruits",
+      "legende": "Fruits et ananas creusé",
+      "photo": {
+        "grande": "photos/fruits-corbeille.webp",
+        "petite": "photos/fruits-corbeille-400.webp",
+        "l": 660,
+        "h": 1150,
+        "alt": "Plateau de fruits avec un demi-ananas creusé, des mangoustans, des mangues et des raisins"
+      }
+    },
+    {
+      "theme": "desserts",
+      "legende": "Liqueur Edition, contient de l’alcool",
+      "photo": {
+        "grande": "photos/tiramisu-liqueur.webp",
+        "petite": "photos/tiramisu-liqueur-400.webp",
+        "l": 625,
+        "h": 680,
+        "alt": "Préparations de la Liqueur Edition posées à côté d’une bouteille de liqueur"
+      }
+    },
+    {
+      "theme": "sale",
+      "legende": "Mini burgers en plateau",
+      "photo": {
+        "grande": "photos/mini-burgers-plateau.webp",
+        "petite": "",
+        "l": 325,
+        "h": 545,
+        "alt": "Plateau de mini burgers au sésame"
+      }
+    },
+    {
+      "theme": "fruits",
+      "legende": "Mangues, mangoustans et raisins",
+      "photo": {
+        "grande": "photos/fruits-ananas.webp",
+        "petite": "photos/fruits-ananas-400.webp",
+        "l": 690,
+        "h": 950,
+        "alt": "Plateau de fruits découpés : mangues, pommes, mangoustans, oranges et raisins"
+      }
+    },
+    {
+      "theme": "sale",
+      "legende": "Une table à partager entre proches",
+      "photo": {
+        "grande": "photos/table-partage.webp",
+        "petite": "photos/table-partage-400.webp",
+        "l": 720,
+        "h": 1280,
+        "alt": "Table garnie de samoussas, mini pizzas, mini burgers et fruits découpés"
+      }
+    }
+  ]
+}
