@@ -77,8 +77,8 @@ test("le message WhatsApp contient tout ce qu’il faut pour préparer la comman
     ligne("verrines", "sur-mesure", { quantite: 30, saveurs: ["pistache"] }),
     ligne("apero", "apero", { personnes: 12 }),
   ].map((x) => C.resoudre(x, contenu));
-  const m = net(C.messageCommande(lignes, { nom: "Awa", date: "2027-01-08", heure: "15:00", mode: "livraison", adresse: "Gombe, avenue du Port", remarque: "Sans noix" }));
-  for (const attendu of ["Tiramisu classique, Grand format, Composition de 2 saveurs (Oreo, Nutella) : 40 000 FC", "2 x Tiramisu Liqueur Edition, Café : 50 000 FC", "Contient de l’alcool", "Verrines, 30 pièces (Pistache) : tarif à confirmer", "12 personnes", "à partir de 52 $", "90 000 FC + 52 $", "vendredi 8 janvier 2027 à 15h00", "Gombe, avenue du Port", "Awa", "Sans noix"])
+  const m = net(C.messageCommande(lignes, { nom: "Awa", ville: "Lubumbashi", date: "2027-01-08", heure: "15:00", mode: "livraison", adresse: "Gombe, avenue du Port", remarque: "Sans noix" }));
+  for (const attendu of ["Tiramisu classique, Grand format, Composition de 2 saveurs (Oreo, Nutella) : 40 000 FC", "2 x Tiramisu Liqueur Edition, Café : 50 000 FC", "Contient de l’alcool", "Verrines, 30 pièces (Pistache) : tarif à confirmer", "12 personnes", "à partir de 52 $", "90 000 FC + 52 $", "vendredi 8 janvier 2027 à 15h00", "Ville : Lubumbashi", "Gombe, avenue du Port", "Awa", "Sans noix"])
     assert.ok(m.includes(attendu), `« ${attendu} » manque dans :\n${m}`);
 });
 

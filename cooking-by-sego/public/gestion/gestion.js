@@ -25,7 +25,7 @@ async function api(chemin, options = {}) {
 async function demarrer() {
   try {
     etat = await api("/api/contenu");
-    contenu = structuredClone(etat.contenu);
+    contenu = structuredClone(etat.contenu); contenu.accueil.phrases ??= {};
     $("#connexion").hidden = true; $("#atelier").hidden = false; $(".droite").hidden = false;
     dessiner();
   } catch (e) {
@@ -59,6 +59,8 @@ const coche = (nom, chemin, valeur) => `<label class="coche"><input type="checkb
 const actions = (chemin, i, n, dupliquer = true) => `<div class="outils"><button type="button" data-a="monter" data-l="${chemin}" data-i="${i}"${i ? "" : " disabled"}>Monter</button><button type="button" data-a="descendre" data-l="${chemin}" data-i="${i}"${i < n - 1 ? "" : " disabled"}>Descendre</button>${dupliquer ? `<button type="button" data-a="dupliquer" data-l="${chemin}" data-i="${i}">Dupliquer</button>` : ""}<button type="button" class="danger" data-a="retirer" data-l="${chemin}" data-i="${i}">Supprimer</button></div>`;
 const editeurPhoto = (chemin, p, optionnelle) => `<div class="photo">${p ? `<img src="${src(p.petite || p.grande)}" alt="">` : ""}<div><span class="simple envoi">${p ? "Remplacer la photo" : "Ajouter une photo"}<input type="file" accept="image/*" data-photo="${chemin}" aria-label="${p ? "Remplacer la photo" : "Ajouter une photo"}"></span>${p ? champ("Description de la photo", `${chemin}.alt`, p.alt, { aide: "Lue aux personnes malvoyantes et par Google." }) : `<p class="aide">Utilisez une vraie photo de vos réalisations.</p>`}${p && optionnelle ? `<div class="outils"><button type="button" class="danger" data-a="sans-photo" data-l="${chemin}">Retirer la photo</button></div>` : ""}</div></div>`;
 
+const PHRASES = [["saveurs", "Phrase des saveurs"], ["verrines", "Phrase des verrines"], ["rolls", "Phrase des cinnamon rolls"], ["sale", "Phrase du salé"], ["fruits", "Phrase des fruits"], ["villes", "Phrase des villes"], ["whatsapp", "Phrase WhatsApp"], ["fin", "Phrase de fin"]];
+
 /* ---------- Écrans ---------- */
 function resume(p) {
   const l = p.formats.filter((f) => f.prix != null);
@@ -81,8 +83,9 @@ const ecrans = {
   reglages() {
     const r = contenu.reglages;
     return `<h2>Contact</h2><div class="rang">${champ("Numéro WhatsApp", "reglages.whatsapp", r.whatsapp, { aide: "Avec l’indicatif, sans + ni espace", plus: 'inputmode="numeric"' })}${champ("Téléphone affiché", "reglages.telephone", r.telephone)}${champ("Instagram", "reglages.instagram", r.instagram, { aide: "Sans @" })}${champ("TikTok", "reglages.tiktok", r.tiktok, { aide: "Sans @. Vide : non affiché" })}</div>
+    <h2>Villes</h2><div class="rang">${champ("Villes où l’on peut commander", "", (r.villes || ["Kinshasa"]).join(", "), { aide: "Séparées par des virgules. La première est la vôtre.", plus: "data-villes" })}</div>
     <h2>Conditions de commande</h2><div class="rang">${champ("Délai minimum, en heures", "reglages.delaiHeures", r.delaiHeures, { type: "number" })}${champ("Livraison, minimum en FC", "reglages.livraisonMin", r.livraisonMin, { type: "number" })}${champ("Livraison, maximum en FC", "reglages.livraisonMax", r.livraisonMax, { type: "number" })}${champ("Acompte au-delà de, en $", "reglages.acompteSeuil", r.acompteSeuil, { type: "number" })}${champ("Frais d’annulation, en %", "reglages.annulationPourcent", r.annulationPourcent, { type: "number" })}</div>
-    <h2>Page d’accueil</h2><div class="corps" style="padding:0">${zone("Titre", "accueil.titre", contenu.accueil.titre)}${zone("Texte", "accueil.texte", contenu.accueil.texte)}</div>
+    <h2>Page d’accueil</h2><div class="corps" style="padding:0">${zone("Titre", "accueil.titre", contenu.accueil.titre)}${zone("Texte", "accueil.texte", contenu.accueil.texte)}<div class="rang">${PHRASES.map(([k, n]) => champ(n, `accueil.phrases.${k}`, contenu.accueil.phrases?.[k] ?? "")).join("")}</div></div>
     <h2>Rubriques du menu</h2>${contenu.categories.map((k, i) => `<div class="tarif"><div class="rang">${champ("Nom", `categories.${i}.nom`, k.nom)}${champ("Phrase d’introduction", `categories.${i}.texte`, k.texte)}</div></div>`).join("")}`;
   },
   historique() {
@@ -94,7 +97,7 @@ function ficheProduit(p, i) {
   const c = `produits.${i}`;
   return `<details class="fiche" data-id="${esc(p.id)}"${ouverts.has(p.id) ? " open" : ""}><summary>${p.photo ? `<img class="mini" src="${src(p.photo.petite || p.photo.grande)}" alt="" loading="lazy">` : '<span class="mini"></span>'}<span><b>${esc(p.nom)}</b><small>${esc(resume(p))}</small></span></summary>
   ${ouverts.has(p.id) ? `<div class="corps">
-    <div class="puces">${coche("Disponible", `${c}.disponible`, p.disponible !== false)}${coche("Mis en avant à l’accueil", `${c}.vedette`, p.vedette)}${coche("Contient de l’alcool", `${c}.alcool`, p.alcool)}</div>
+    <div class="puces">${coche("Disponible", `${c}.disponible`, p.disponible !== false)}${coche("Contient de l’alcool", `${c}.alcool`, p.alcool)}</div>
     <div><h3>Tarifs</h3>${p.formats.map((f, j) => tarif(p, f, `${c}.formats`, j)).join("")}<button type="button" class="simple" data-a="nouveau-tarif" data-l="${c}.formats">Ajouter un tarif</button></div>
     <div class="rang">${champ("Nom", `${c}.nom`, p.nom)}<label>Rubrique<select data-c="${c}.categorie">${contenu.categories.map((k) => `<option value="${esc(k.id)}"${k.id === p.categorie ? " selected" : ""}>${esc(k.nom)}</option>`).join("")}</select></label></div>
     ${zone("Description", `${c}.description`, p.description)}${zone("Remarque sous le produit", `${c}.note`, p.note)}
@@ -133,7 +136,8 @@ function barre(message = "", erreurs = []) {
 const NOMBRES = /\.(prix|saveursMin|saveursMax|quantiteMin|delaiHeures|livraisonMin|livraisonMax|acompteSeuil|annulationPourcent)$/;
 $("#panneau").addEventListener("input", (e) => {
   const x = e.target;
-  if (x.dataset.c) {
+  if ("villes" in x.dataset) contenu.reglages.villes = x.value.split(",").map((v) => v.trim()).filter(Boolean);
+  else if (x.dataset.c) {
     const [o, k] = acceder(x.dataset.c);
     o[k] = x.type === "checkbox" ? x.checked : NOMBRES.test("." + k) ? (x.value === "" ? null : Number(x.value)) : x.value;
     if (k === "whatsapp") o[k] = x.value.replace(/\D/g, "");
@@ -185,7 +189,7 @@ async function agir({ a, l, i, k }) {
   if (a === "dupliquer") { const x = structuredClone(liste[i]); x.nom += " (copie)"; x.id = libre(x.nom, liste); liste.splice(i + 1, 0, x); if (l === "produits") ouverts.add(x.id); }
   if (a === "nouveau-tarif") liste.push({ id: libre("tarif", liste), groupe: liste.at(-1)?.groupe || "", nom: "Nouveau tarif", prix: null, devise: liste.at(-1)?.devise || "FC" });
   if (a === "nouveau-produit") {
-    const p = { id: libre("nouveau produit", contenu.produits), categorie: k, nom: "Nouveau produit", description: "", photo: null, alcool: false, disponible: false, vedette: false, saveursTitre: "", saveurs: [], note: "", formats: [{ id: "tarif", groupe: "", nom: "La pièce", prix: null, devise: "FC" }] };
+    const p = { id: libre("nouveau produit", contenu.produits), categorie: k, nom: "Nouveau produit", description: "", photo: null, alcool: false, disponible: false, saveursTitre: "", saveurs: [], note: "", formats: [{ id: "tarif", groupe: "", nom: "La pièce", prix: null, devise: "FC" }] };
     contenu.produits.push(p); ouverts.add(p.id); dessiner();
     const f = $(`.fiche[data-id="${p.id}"]`); f.scrollIntoView(); $('[data-c$=".nom"]:not([data-c*="formats"])', f).select();
     return barre("Le nouveau produit est masqué : cochez « Disponible » quand il est prêt.");

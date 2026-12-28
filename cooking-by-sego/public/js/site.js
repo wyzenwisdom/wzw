@@ -44,10 +44,10 @@ function vignette(p) {
   return p.photo ? `<img class="vignette" src="${src(p.photo.petite || p.photo.grande)}" alt="" width="64" height="64">` : `<span class="vignette" aria-hidden="true">${esc(p.nom[0])}</span>`;
 }
 
-function ouvrirFiche(produitId, formatId) {
+function ouvrirFiche(produitId, formatId, saveur) {
   const p = D.produits.find((x) => x.id === produitId), f = p?.formats.find((x) => x.id === formatId);
   if (!f || p.disponible === false) return;
-  choix = { p, f, saveurs: [], quantite: p.quantiteMin || 1, personnes: 0 };
+  choix = { p, f, saveurs: saveur && f.saveursMax && saveursPour(p, f).includes(saveur) ? [saveur] : [], quantite: p.quantiteMin || 1, personnes: 0 };
   const groupes = [...new Set(p.formats.map((x) => x.groupe || ""))];
   fiche.innerHTML = `
     <div class="fiche-tete">${p.photo ? vignette(p) : ""}<div><h2 id="fiche-titre">${esc(p.nom)}</h2>${p.alcool ? '<p class="alcool">Contient de l’alcool</p>' : ""}</div><button type="button" class="fermer" aria-label="Fermer">${I.fermer}</button></div>
@@ -120,6 +120,8 @@ fiche.addEventListener("click", (e) => {
   }
   ajouter({ produit: choix.p.id, format: choix.f.id, quantite: choix.quantite, saveurs: choix.saveurs, personnes: choix.personnes });
   annoncer(`${choix.p.nom} ajouté à votre commande.`);
+  const im = $(".fiche-tete img", fiche);
+  dispatchEvent(new CustomEvent("sego:ajout", { detail: { image: im?.src, depuis: e.target.closest(".ajouter").getBoundingClientRect() } }));
   fiche.close();
 });
 
@@ -132,7 +134,15 @@ document.addEventListener("click", (e) => {
     return;
   }
   const a = e.target.closest("a[data-format]");
-  if (a && !e.metaKey && !e.ctrlKey) { e.preventDefault(); ouvrirFiche(a.dataset.produit, a.dataset.format); }
+  if (a && !e.metaKey && !e.ctrlKey) { e.preventDefault(); ouvrirFiche(a.dataset.produit, a.dataset.format, a.dataset.saveur); }
+});
+
+/* ---------- Ville choisie, gardée d'une page à l'autre ---------- */
+const villeDe = (f) => $('[name="ville"]:checked', f)?.value || "";
+const reprendreVille = (f) => { const v = lire("sego-coordonnees", {}).ville; $$('[name="ville"]', f).forEach((x) => { if (x.value === v) x.checked = true; }); };
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("[data-choisir-ville]");
+  if (a) { ecrire("sego-coordonnees", { ...lire("sego-coordonnees", {}), ville: a.dataset.choisirVille }); $$("#form-commande, #form-demande").forEach(reprendreVille); }
 });
 
 /* ---------- Affichage de la commande ---------- */
@@ -169,8 +179,9 @@ if (form) {
 
   const garde = lire("sego-coordonnees", {});
   for (const k of ["adresse", "nom"]) if (garde[k]) champs[k].value = garde[k];
+  reprendreVille(form);
 
-  const infos = () => ({ date: champs.date.value, heure: champs.heure.value, adresse: champs.adresse.value.trim(), nom: champs.nom.value.trim(), remarque: champs.remarque.value.trim(), mode: mode() });
+  const infos = () => ({ date: champs.date.value, heure: champs.heure.value, adresse: champs.adresse.value.trim(), nom: champs.nom.value.trim(), remarque: champs.remarque.value.trim(), mode: mode(), ville: villeDe(form) });
   const controler = () => {
     const i = infos();
     const date = controlerDate(i.date, i.heure, new Date(), D.reglages.delaiHeures);
@@ -184,7 +195,7 @@ if (form) {
     $("#erreur-commande").textContent = e ? e[0] : "";
     $$("[aria-invalid]", form).forEach((x) => x.removeAttribute("aria-invalid"));
     if (e) { e[1].setAttribute("aria-invalid", "true"); e[1].focus(); return false; }
-    ecrire("sego-coordonnees", { nom: infos().nom, adresse: infos().adresse });
+    ecrire("sego-coordonnees", { nom: infos().nom, adresse: infos().adresse, ville: infos().ville });
     return true;
   };
   const texte = () => messageCommande(detaillees(), infos());
@@ -224,9 +235,10 @@ if (form) {
 /* ---------- Demandes particulières ---------- */
 const demande = $("#form-demande");
 if (demande) {
+  reprendreVille(demande);
   demande.addEventListener("submit", (e) => { e.preventDefault(); $("#envoyer-demande").click(); });
   $("#envoyer-demande").addEventListener("click", (e) => {
-    const i = { type: $('[name="type"]:checked', demande).value, date: $("#d-date").value, personnes: $("#d-personnes").value, details: $("#d-details").value.trim(), nom: $("#d-nom").value.trim() };
+    const i = { type: $('[name="type"]:checked', demande).value, ville: villeDe(demande), date: $("#d-date").value, personnes: $("#d-personnes").value, details: $("#d-details").value.trim(), nom: $("#d-nom").value.trim() };
     const manque = !i.details ? ["Décrivez votre demande en quelques mots.", "#d-details"] : !i.nom ? ["Indiquez votre nom.", "#d-nom"] : null;
     $("#erreur-demande").textContent = manque ? manque[0] : "";
     if (manque) { e.preventDefault(); $(manque[1]).focus(); return; }
@@ -283,7 +295,7 @@ if (rubriques.length) {
 /* ---------- Aperçu en une seule page : les pages sont des vues ---------- */
 const vues = $$(".vue");
 if (vues.length) {
-  const aller = () => {
+  const montrer = () => {
     let id = ""; try { id = decodeURIComponent(location.hash.slice(1)); } catch { /* adresse illisible */ }
     const cible = id ? document.getElementById(id) : null, vue = cible?.closest(".vue") || vues[0];
     vues.forEach((v) => { v.hidden = v !== vue; });
@@ -291,8 +303,9 @@ if (vues.length) {
     if (cible && cible !== vue) cible.scrollIntoView(); else scrollTo({ top: 0, behavior: "instant" });
     afficherCommande();
   };
-  addEventListener("hashchange", aller);
-  aller();
+  const sage = matchMedia("(prefers-reduced-motion: reduce)");
+  addEventListener("hashchange", () => (document.startViewTransition && !sage.matches ? document.startViewTransition(montrer).ready.catch(() => {}) : montrer()));
+  montrer();
 }
 
 afficherCommande();

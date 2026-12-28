@@ -29,11 +29,15 @@ export function valider(c) {
 
   if (!texte(c.accueil.titre, 140) || !c.accueil.titre.trim()) dit("Accueil : le titre est vide ou trop long.");
   if (!texte(c.accueil.texte, 400)) dit("Accueil : le texte est trop long.");
+  const phrases = c.accueil.phrases ?? {};
+  if (typeof phrases !== "object" || Array.isArray(phrases) || Object.values(phrases).some((x) => !texte(x, 90))) dit("Accueil : une phrase dépasse 90 caractères.");
 
   const r = c.reglages;
   if (!/^\d{9,15}$/.test(r.whatsapp)) dit("Réglages : le numéro WhatsApp doit contenir l’indicatif du pays et uniquement des chiffres (exemple : 243823634232).");
   if (!texte(r.telephone, 30)) dit("Réglages : le téléphone affiché est trop long.");
   for (const k of ["instagram", "tiktok"]) if (!/^[A-Za-z0-9._]{0,40}$/.test(r[k] ?? "")) dit(`Réglages : le compte ${k} s’écrit sans @, sans espace et sans adresse web.`);
+  const villes = r.villes ?? ["Kinshasa"];
+  if (!Array.isArray(villes) || !villes.length || villes.length > 6 || villes.some((v) => !texte(v, 40) || !/^[\p{L}][\p{L}’' -]*$/u.test(v)) || new Set(villes).size !== villes.length) dit("Réglages : indiquez entre une et six villes, séparées par des virgules.");
   if (!entier(r.delaiHeures, 0, 720)) dit("Réglages : le délai doit être un nombre d’heures.");
   if (!entier(r.livraisonMin, 0, 1e7) || !entier(r.livraisonMax, 0, 1e7) || r.livraisonMin > r.livraisonMax) dit("Réglages : les frais de livraison ne sont pas cohérents.");
   if (!entier(r.acompteSeuil, 0, 1e6)) dit("Réglages : le seuil d’acompte doit être un nombre.");

@@ -105,14 +105,16 @@ export function messageCommande(lignes, infos) {
   const t = totaux(lignes), m = ["Bonjour Cooking by Sego, je souhaite passer commande :", ""];
   m.push(...lignes.map(ligneTexte), "", `*Total hors livraison : ${texteTotal(t)}*`, "");
   if (infos.date && infos.heure) { const d = lire(infos.date, infos.heure); m.push(`Pour le : ${jour(d)} à ${heure(d)}`); }
+  if (infos.ville) m.push(`Ville : ${infos.ville}`);
   m.push(infos.mode === "livraison" ? `Livraison à : ${infos.adresse}` : "Retrait : lieu à convenir");
   m.push(`Nom : ${infos.nom}`);
   if (infos.remarque) m.push(`Remarque : ${infos.remarque}`);
   return m.join("\n");
 }
 
-export function messageDemande({ type, date, personnes, details, nom }) {
+export function messageDemande({ type, ville, date, personnes, details, nom }) {
   const m = ["Bonjour Cooking by Sego, j’ai une demande particulière.", "", `Type : ${type}`];
+  if (ville) m.push(`Ville : ${ville}`);
   if (date) m.push(`Date : ${jour(lire(date, "12:00"))}`);
   if (personnes) m.push(`Nombre de personnes : ${personnes}`);
   m.push(`Demande : ${details}`, `Nom : ${nom}`);

@@ -59,9 +59,27 @@ test("chaque identifiant est unique et chaque lien interne mène quelque part", 
   verifier("aperçu", rendrePage("accueil", c, { liens: "apercu" }), (_, l) => l);
 });
 
+test("on commande à Kinshasa et à Lubumbashi, et la liste des villes suit la gestion", () => {
+  assert.deepEqual(c.reglages.villes, ["Kinshasa", "Lubumbashi"]);
+  for (const n of ["commande", "demandes"]) for (const v of c.reglages.villes) assert.match(rendrePage(n, c), new RegExp(`name="ville"[^>]*value="${v}"`), n);
+  for (const v of c.reglages.villes) assert.match(rendrePage("accueil", c), new RegExp(`data-ville="${v}"`));
+  const une = structuredClone(c); une.reglages.villes = ["Kinshasa"]; une.accueil.texte = ""; une.accueil.phrases = {};
+  assert.deepEqual(valider(une), []);
+  for (const n of ["commande", "demandes", "accueil"]) assert.doesNotMatch(rendrePage(n, une).replace(/<meta[^>]*>/g, ""), /Lubumbashi|name="ville"/, n);
+  delete une.reglages.villes; delete une.accueil.phrases;
+  assert.deepEqual(valider(une), []); assert.match(rendrePage("accueil", une), /data-ville="Kinshasa"/);
+});
+
+test("l’accueil suit le menu : un produit indisponible en disparaît", () => {
+  const x = structuredClone(c); for (const p of x.produits) if (["cinnamon-rolls", "verrines", "tiramisu-classique"].includes(p.id)) p.disponible = false;
+  const h = rendrePage("accueil", x);
+  for (const s of ["tournant", "defile", "rolls"]) assert.ok(!h.includes(`data-scene="${s}"`), s);
+  assert.ok(!h.includes('data-produit="cinnamon-rolls"') && !h.includes('data-produit="tiramisu-classique"'));
+});
+
 test("un texte saisi dans la gestion ne peut pas injecter de code", () => {
   const x = structuredClone(c), mal = `"><img src=x onerror=alert(1)></script><script>alert(2)</script>`;
-  x.produits[0].nom = x.produits[0].description = x.accueil.titre = x.galerie[0].legende = x.saveurs[0].nom = x.categories[0].nom = mal;
+  x.produits[0].nom = x.produits[0].description = x.accueil.titre = x.galerie[0].legende = x.saveurs[0].nom = x.categories[0].nom = x.reglages.villes[1] = x.accueil.phrases.sale = x.accueil.phrases.fin = mal;
   for (const n of Object.keys(PAGES)) { const h = rendrePage(n, x); assert.ok(!h.includes("<img src=x"), n); assert.ok(!h.includes("<script>alert"), n); }
 });
 
@@ -71,6 +89,8 @@ test("les erreurs de saisie sont expliquées", () => {
   assert.match(cas((x) => { x.produits[0].formats = []; }), /au moins un tarif/);
   assert.match(cas((x) => { x.reglages.whatsapp = "0823634232a"; }), /WhatsApp/);
   assert.match(cas((x) => { x.produits[0].photo.grande = "https://ailleurs.example/x.webp"; }), /photo non valide/);
+  assert.match(cas((x) => { x.reglages.villes = []; }), /villes/);
+  assert.match(cas((x) => { x.accueil.phrases.fin = "a".repeat(91); }), /phrase/);
   assert.match(cas((x) => { x.reglages.instagram = '"><script>'; }), /instagram/);
   assert.match(cas((x) => { x.saveurs[0].couleur = "red;background:url(x)"; }), /couleur/);
 });
