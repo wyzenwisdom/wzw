@@ -1,0 +1,18 @@
+{
+  "name": "cooking-by-sego",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Site vitrine et prise de commande de Cooking by Sego",
+  "scripts": {
+    "build": "node scripts/construire.mjs",
+    "apercu": "node scripts/construire.mjs --apercu",
+    "dev": "node scripts/construire.mjs && node scripts/serveur-local.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15",
+    "@netlify/cache": "^4.2.5"
+  }
+}
